@@ -426,7 +426,9 @@ public class CarrierTextManager {
                         plmn = i.getStringExtra(TelephonyManager.EXTRA_PLMN);
                     }
                     mLogger.logUpdateFromStickyBroadcast(plmn, spn);
-                    if (plmn.toString().toLowerCase().contains(spn.toLowerCase())) {
+                    // The sticky broadcast may not contain a PLMN or SPN, e.g. without a SIM
+                    if (plmn != null && spn != null
+                            && plmn.toLowerCase().contains(spn.toLowerCase())) {
                         text = plmn;
                     } else {
                         text = concatenate(plmn, spn, mSeparator);
